@@ -57,6 +57,6 @@ sync_type "$DAY" "application/pdf" "*.pdf"
 sync_type "$DAY" "font/woff2" "fonts/*.woff2"
 
 # final pass: delete objects that no longer exist locally (already-uploaded files are skipped)
-"${S3[@]}" sync dist/ "s3://$BUCKET/" ${DRY[@]+"${DRY[@]}"} --only-show-errors --delete --exclude "static/*" --exclude "_share/*"   # _share/ = temporary shares, never deleted by publish
+"${S3[@]}" sync dist/ "s3://$BUCKET/" ${DRY[@]+"${DRY[@]}"} --only-show-errors --delete --exclude "static/*" --exclude "_share/*" --exclude "_pub/*"   # _share/ = temporary shares, _pub/ = standalone publications; never deleted by publish
 "${S3[@]}" sync dist/static/ "s3://$BUCKET/static/" ${DRY[@]+"${DRY[@]}"} --only-show-errors --delete
 echo "published dist/ → s3://$BUCKET/"
